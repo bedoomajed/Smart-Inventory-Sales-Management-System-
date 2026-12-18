@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<form method="post" class="card login">
+  <h1>Log in</h1>
+  <p><label for="u">Username</label><input id="u" name="username" required autofocus style="width:100%"></p>
+  <p><label for="p">Password</label><input id="p" name="password" type="password" required style="width:100%"></p>
+  <button class="btn" style="width:100%">Log in</button>
+  <p style="color:var(--muted);font-size:13px">Demo accounts: admin, employee1, employee2 &middot; password 1234</p>
+</form>
+{% endblock %}

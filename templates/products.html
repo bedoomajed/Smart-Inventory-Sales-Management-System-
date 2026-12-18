@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h1>Products</h1>
+<form class="card row" method="get">
+  <div><label for="q">Search by name</label><input id="q" name="q" value="{{ q }}"></div>
+  <label style="display:flex;gap:6px;align-items:center;margin:0 0 10px"><input type="checkbox" name="low" value="1" {{ 'checked' if low }}> Low stock only</label>
+  <button class="btn">Search</button>
+</form>
+<div class="card wrap"><table>
+  <tr><th>Product</th><th>Category</th><th>Supplier</th><th class="n">Cost</th><th class="n">Price</th><th class="n">In stock</th><th>Status</th></tr>
+  {% for p in rows %}<tr><td>{{ p.ProductName }}</td><td>{{ p.CategoryName }}</td><td>{{ p.SupplierName }}</td>
+    <td class="n">{{ p.PurchasePrice|money }}</td><td class="n">{{ p.SellingPrice|money }}</td><td class="n">{{ p.Quantity }}</td>
+    <td>{% if p.Quantity == 0 %}<span class="tag out">Out of stock</span>{% elif p.Quantity <= p.MinQuantity %}<span class="tag low">Restock (min {{ p.MinQuantity }})</span>{% endif %}</td></tr>
+  {% else %}<tr><td colspan="7">No products match.</td></tr>{% endfor %}
+</table></div>
+{% if session.role == 'Admin' %}
+<form class="card" method="post"><h2>Add a product</h2>
+  <div class="row">
+    <div><label>Name</label><input name="name" required></div>
+    <div><label>Category</label><select name="category">{% for c in cats %}<option value="{{ c.CategoryID }}">{{ c.CategoryName }}</option>{% endfor %}</select></div>
+    <div><label>Supplier</label><select name="supplier">{% for s in sups %}<option value="{{ s.SupplierID }}">{{ s.SupplierName }}</option>{% endfor %}</select></div>
+    <div><label>Cost</label><input name="buy" type="number" step="0.01" min="0" required style="width:100px"></div>
+    <div><label>Price</label><input name="sell" type="number" step="0.01" min="0" required style="width:100px"></div>
+    <div><label>Min stock</label><input name="min" type="number" min="0" value="5" style="width:80px"></div>
+    <button class="btn">Add product</button>
+  </div></form>
+{% endif %}
+{% endblock %}

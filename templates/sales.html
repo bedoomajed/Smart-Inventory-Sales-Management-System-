@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Sales{% endblock %}
+{% block content %}
+<h1>Sales</h1>
+<p><a class="btn" href="{{ url_for('sale_new') }}">New sale</a></p>
+<div class="card wrap"><table>
+  <tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Employee</th><th class="n">Total</th></tr>
+  {% for s in rows %}<tr><td><a href="{{ url_for('invoice', sale_id=s.SaleID) }}">{{ s.InvoiceNumber }}</a></td>
+    <td>{{ s.SaleDate|dt }}</td><td>{{ s.CustomerName }}</td><td>{{ s.EmployeeName }}</td><td class="n">{{ s.TotalAmount|money }}</td></tr>
+  {% else %}<tr><td colspan="5">No invoices yet. Create the first one with New sale.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

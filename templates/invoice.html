@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ head.InvoiceNumber }}{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Invoice {{ head.InvoiceNumber }}</h1>
+  <p>{{ head.SaleDate|dt }}<br>Customer: {{ head.CustomerName }}<br>Served by: {{ head.EmployeeName }}</p>
+  <table><tr><th>Product</th><th class="n">Qty</th><th class="n">Unit price</th><th class="n">Subtotal</th></tr>
+  {% for l in lines %}<tr><td>{{ l.ProductName }}</td><td class="n">{{ l.Quantity }}</td><td class="n">{{ l.UnitPrice|money }}</td><td class="n">{{ l.Subtotal|money }}</td></tr>{% endfor %}</table>
+  <div class="total">Total: {{ head.TotalAmount|money }} EGP</div>
+  <p class="noprint"><button class="btn" onclick="window.print()">Print</button>
+  <a class="btn sec" href="{{ url_for('sales') }}">Back to sales</a></p>
+</div>
+{% endblock %}

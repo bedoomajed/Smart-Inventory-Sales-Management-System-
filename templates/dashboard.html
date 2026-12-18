@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="grid g4" style="margin-bottom:20px">
+  <div class="stat"><b>{{ stats.TotalSales|money }}</b><span>Total sales (EGP)</span></div>
+  <div class="stat"><b>{{ stats.Invoices }}</b><span>Invoices</span></div>
+  <div class="stat"><b>{{ stats.StockValue|money }}</b><span>Stock value at cost</span></div>
+  <a href="{{ url_for('products', low=1) }}" style="text-decoration:none;color:inherit">
+    <div class="stat {{ 'warn' if stats.LowStock }}"><b>{{ stats.LowStock }}</b><span>Products to restock</span></div></a>
+</div>
+<div class="grid g2">
+  <div class="card"><h2>Sales by month</h2>
+    {% for m in monthly %}
+    <div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;font-size:13px">
+      <span>{{ m.SalesYear }}-{{ '%02d'|format(m.SalesMonth) }}</span><span>{{ m.MonthlySales|money }}</span></div>
+      <div class="bar" style="width:{{ (m.MonthlySales / peak * 100)|round|int }}%"></div></div>
+    {% else %}<p>No sales yet.</p>{% endfor %}
+  </div>
+  <div class="card"><h2>Best sellers</h2>
+    <table><tr><th>Product</th><th class="n">Units</th><th class="n">Revenue</th></tr>
+    {% for t in top %}<tr><td>{{ t.ProductName }}</td><td class="n">{{ t.UnitsSold }}</td><td class="n">{{ t.Revenue|money }}</td></tr>
+    {% else %}<tr><td colspan="3">No sales yet.</td></tr>{% endfor %}</table>
+  </div>
+</div>
+<div class="card"><h2>Latest invoices</h2><div class="wrap">
+  <table><tr><th>Invoice</th><th>Date</th><th>Customer</th><th>Employee</th><th class="n">Total</th></tr>
+  {% for s in recent %}<tr><td><a href="{{ url_for('invoice', sale_id=s.SaleID) }}">{{ s.InvoiceNumber }}</a></td>
+    <td>{{ s.SaleDate|dt }}</td><td>{{ s.CustomerName }}</td><td>{{ s.EmployeeName }}</td><td class="n">{{ s.TotalAmount|money }}</td></tr>{% endfor %}
+  </table></div></div>
+{% endblock %}

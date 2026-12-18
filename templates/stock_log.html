@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Stock log{% endblock %}
+{% block content %}
+<h1>Stock log</h1>
+<div class="card wrap"><table>
+  <tr><th>When</th><th>Product</th><th>Reason</th><th class="n">Change</th><th class="n">Stock after</th><th class="n">Ref</th></tr>
+  {% for l in rows %}<tr><td>{{ l.LoggedAt|dt }}</td><td>{{ l.ProductName }}</td><td>{{ l.Reason|capitalize }}</td>
+    <td class="n">{{ '%+d'|format(l.ChangeQty) }}</td><td class="n">{{ l.QtyAfter }}</td><td class="n">{{ l.ReferenceID or '' }}</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

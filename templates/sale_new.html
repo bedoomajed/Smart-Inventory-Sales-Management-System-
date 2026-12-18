@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}New sale{% endblock %}
+{% block content %}
+<h1>New sale</h1>
+<form method="post" class="card">
+  <p><label for="c">Customer</label>
+  <select id="c" name="customer"><option value="">Walk-in customer</option>
+  {% for c in custs %}<option value="{{ c.CustomerID }}">{{ c.FullName }}</option>{% endfor %}</select></p>
+  <table><thead><tr><th>Product</th><th>Qty</th><th class="n">Subtotal</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+  <p><button type="button" class="btn sec" onclick="addRow()">Add product</button></p>
+  <div class="total">Total: <span id="total">0.00</span> EGP</div>
+  <button class="btn">Save invoice</button>
+</form>
+<template id="tpl"><tr>
+  <td><select name="product_id" onchange="calc()" required>
+    <option value="">Choose a product</option>
+    {% for p in prods %}<option value="{{ p.ProductID }}" data-price="{{ p.SellingPrice }}" data-stock="{{ p.Quantity }}">{{ p.ProductName }} - {{ p.SellingPrice|money }} ({{ p.Quantity }} in stock)</option>{% endfor %}
+  </select></td>
+  <td><input type="number" name="qty" min="1" value="1" style="width:80px" oninput="calc()" required></td>
+  <td class="n sub">0.00</td>
+  <td><button type="button" class="btn sec" onclick="this.closest('tr').remove();calc()" aria-label="Remove row">Remove</button></td>
+</tr></template>
+<script>
+function addRow(){document.getElementById('rows').appendChild(document.getElementById('tpl').content.cloneNode(true));}
+function calc(){let t=0;document.querySelectorAll('#rows tr').forEach(r=>{
+  const o=r.querySelector('select').selectedOptions[0],q=+r.querySelector('input').value||0;
+  const p=o&&o.dataset.price?+o.dataset.price:0;
+  if(o&&o.dataset.stock)r.querySelector('input').max=o.dataset.stock;
+  const s=p*q;r.querySelector('.sub').textContent=s.toFixed(2);t+=s;});
+  document.getElementById('total').textContent=t.toFixed(2);}
+addRow();
+</script>
+{% endblock %}

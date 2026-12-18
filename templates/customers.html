@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Customers{% endblock %}
+{% block content %}
+<h1>Customers</h1>
+<div class="card wrap"><table>
+  <tr><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th class="n">Invoices</th><th class="n">Spent</th></tr>
+  {% for c in rows %}<tr><td>{{ c.FullName }}</td><td>{{ c.Phone or '' }}</td><td>{{ c.Email or '' }}</td><td>{{ c.Address or '' }}</td><td class="n">{{ c.Invoices }}</td><td class="n">{{ c.Spent|money }}</td></tr>{% endfor %}
+</table></div>
+<form class="card" method="post"><h2>Add a customer</h2><div class="row">
+  <div><label>Name</label><input name="name" required></div>
+  <div><label>Phone</label><input name="phone"></div>
+  <div><label>Email</label><input name="email" type="email"></div>
+  <div><label>Address</label><input name="address"></div>
+  <button class="btn">Add customer</button></div></form>
+{% endblock %}
