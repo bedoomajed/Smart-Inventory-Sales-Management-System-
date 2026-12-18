@@ -6,8 +6,8 @@ Every sale and purchase updates stock automatically, every stock movement is log
 
 > Database Management course project.
 
-![Dashboard screenshot](docs/dashboard.png)
-<!-- Replace with a real screenshot: save it as docs/dashboard.png -->
+
+<img width="1600" height="639" alt="docsdashboard" src="https://github.com/user-attachments/assets/db4f4cb7-6438-4aba-b41c-6db8d710758c" />
 
 ---
 
@@ -185,10 +185,7 @@ On Windows you can edit the server name in `run.bat` and double-click it instead
 - Low-stock email alerts
 - Automated tests
 
-## Team
-<!-- Add names, roles and links -->
-- Name 1 - role
-- Name 2 - role
+
 
 ## License
 <!-- Choose one, for example MIT -->
